@@ -34,7 +34,17 @@ object Navigation {
         return slug.takeIf { it.length in 1..128 && login.matches("$it/login") && allows("$root$it/login", true) }
     }
 
+    fun storage(url: String): Boolean =
+        url.none { it <= ' ' || it == '\\' } &&
+        Regex("https://(?:www[.])?storagezbro[.]cc(?::443)?(?:[/?#].*)?").matches(url)
+
+    fun menu(url: String, slug: String): Boolean {
+        if (commerceId(slug) != slug || url.any { it <= ' ' || it == '\\' }) return false
+        return origin.matchEntire(url)?.groupValues?.get(1) in setOf("$slug/menu", "$slug/menu/")
+    }
+
     fun permitsCommerce(url: String, main: Boolean, slug: String): Boolean {
+        if (!main && (storage(url) || menu(url, slug))) return true
         if (!allows(url, main)) return false
         val path = origin.matchEntire(url)!!.groupValues[1]
         if (login.matches(path)) return path == "$slug/login"

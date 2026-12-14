@@ -1,4 +1,4 @@
-COMERCIO ZBRO 1.4 · iPhone y iPad con iOS 16 o superior
+COMERCIO ZBRO 1.5 · iPhone y iPad con iOS 16 o superior
 
 Este paquete contiene fuentes sin compilar. Usa un Mac con Xcode, JDK 17 e Internet. El módulo compartido se compila con Gradle sin Android Studio.
 1. Descomprime el paquete y abre iosApp/ComercioZbro.xcodeproj.

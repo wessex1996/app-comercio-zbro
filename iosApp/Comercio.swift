@@ -150,6 +150,14 @@ struct Browser: UIViewRepresentable {
                      decisionHandler: @escaping (WKNavigationActionPolicy) -> Void) {
             // Payara may emit HTTP Location behind the HTTPS proxy. Only upgrade
             // same-site top-level GET navigation. Never replay form submissions.
+            if let url = action.request.url, action.navigationType == .linkActivated,
+               action.request.httpMethod == "GET",
+               Navigation.shared.storage(url: url.absoluteString) ||
+               Navigation.shared.menu(url: url.absoluteString, slug: owner.slug) {
+                decisionHandler(.cancel)
+                UIApplication.shared.open(url)
+                return
+            }
             if let url = action.request.url, url.scheme == "http" {
                 decisionHandler(.cancel)
                 guard action.targetFrame?.isMainFrame == true,

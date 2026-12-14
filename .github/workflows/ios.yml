@@ -32,12 +32,12 @@ jobs:
           xcrun lipo "$app/ComercioZbro" -verify_arch arm64
           mkdir -p Payload
           ditto "$app" Payload/ComercioZbro.app
-          zip -qry COMERCIO-ZBRO-1.4-sin-firma.ipa Payload
-          unzip -tq COMERCIO-ZBRO-1.4-sin-firma.ipa
-          shasum -a 256 COMERCIO-ZBRO-1.4-sin-firma.ipa
+          zip -qry COMERCIO-ZBRO-1.5-sin-firma.ipa Payload
+          unzip -tq COMERCIO-ZBRO-1.5-sin-firma.ipa
+          shasum -a 256 COMERCIO-ZBRO-1.5-sin-firma.ipa
       - uses: actions/upload-artifact@v4
         with:
           name: Comercio-ZBRO-iOS-sin-firma
-          path: COMERCIO-ZBRO-1.4-sin-firma.ipa
+          path: COMERCIO-ZBRO-1.5-sin-firma.ipa
           if-no-files-found: error
           retention-days: 3

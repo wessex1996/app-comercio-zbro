@@ -2,6 +2,17 @@ package com.zbro.comercio
 
 object MobileLayout {
     val css = """
+@media(max-width: 1024px) {
+ .ui-app .sales-table, .ui-app .sales-table tbody { display:block!important; width:100%!important; min-width:0!important; }
+ .ui-app .sales-table thead { position:absolute; clip-path:inset(50%); width:1px; height:1px; overflow:hidden; }
+ .ui-app .sales-table tr[data-sales-row] { display:grid!important; grid-template-columns:minmax(0,1fr) auto; gap:4px 8px; padding:14px; border-bottom:1px solid var(--ui-line,#dfe5ee); }
+ .ui-app .sales-table tr[data-sales-row] > td { grid-column:1; display:block!important; min-width:0!important; white-space:normal!important; overflow-wrap:anywhere; padding:0!important; border:0!important; }
+ .ui-app .sales-table tr[data-sales-row] > td:first-child, .ui-app .sales-table td:nth-last-child(2) { font-weight:700; }
+ .ui-app .sales-table tr[data-sales-row] > td:last-child { grid-column:2; grid-row:1 / span 2; align-self:start; overflow:visible; }
+ .ui-app .sales-actions > summary.btn-icon { display:flex!important; align-items:center; justify-content:center; gap:5px; color:#1048ae; background:#eaf2ff; border-radius:10px; width:auto!important; min-height:44px; padding:0 10px; font-size:22px; }
+ .ui-app .sales-actions > summary.btn-icon::before { content:"Acciones"; font-size:13px; font-weight:600; }
+ .ui-app .sales-actions[open] > .sales-menu { z-index:120; }
+}
 a[href*="/gestion/"],a[href*="/admin/"],a[href*="/recuperar.xhtml"],a[href*="/comercio/acceso.xhtml"] { display:none!important }
 .ui-app [role=dialog].fixed.inset-0[aria-modal=true] {
     box-sizing:border-box;
