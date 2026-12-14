@@ -11,9 +11,11 @@ jobs:
     runs-on: macos-15
     timeout-minutes: 35
     steps:
-      - uses: actions/checkout@v4
-        with:
-          persist-credentials: false
+      - name: Descargar la revisión exacta del proyecto
+        run: |
+          set -euo pipefail
+          curl --fail --location --retry 3 "https://api.github.com/repos/$GITHUB_REPOSITORY/tarball/$GITHUB_SHA" -o "$RUNNER_TEMP/code.tar.gz"
+          tar -xzf "$RUNNER_TEMP/code.tar.gz" --strip-components=1
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
