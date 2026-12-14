@@ -1,0 +1,10 @@
+COMERCIO ZBRO 1.4 · iPhone y iPad con iOS 16 o superior
+
+Este paquete contiene fuentes sin compilar. Usa un Mac con Xcode, JDK 17 e Internet. El módulo compartido se compila con Gradle sin Android Studio.
+1. Descomprime el paquete y abre iosApp/ComercioZbro.xcodeproj.
+2. Añade tu cuenta de Apple en Xcode. En Signing & Capabilities selecciona tu equipo y la firma automática. Si el identificador está ocupado, usa uno propio para pruebas.
+3. Conecta el iPhone, acepta la confianza, habilita el modo de desarrollador si lo solicita y elige el dispositivo como destino. Pulsa Run.
+4. Verifica el directorio, el acceso por HTTPS y el menú. La app usa el sitio real. Enviar órdenes puede activar cocina e impresoras.
+5. Para exportar un IPA de desarrollo con equipo habilitado y dispositivo registrado, ejecuta en esta carpeta desde Terminal el comando bash exportar.sh TU_TEAM_ID. Sustituye TU_TEAM_ID por el identificador de diez caracteres del equipo. Busca el archivo en salida. El script no publica en App Store ni en TestFlight.
+
+La compilación y la firma están pendientes de validación en macOS. La instalación directa con Run es la primera prueba recomendada.

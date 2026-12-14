@@ -1,0 +1,41 @@
+name: Comercio ZBRO iOS
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/ios.yml']
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: macos-15
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - name: Compilar para iPhone
+        shell: bash
+        run: |
+          set -euo pipefail
+          xcodebuild -version
+          plutil -lint iosApp/ComercioZbro.xcodeproj/project.pbxproj
+          xcodebuild -project iosApp/ComercioZbro.xcodeproj -scheme ComercioZbro -configuration Release -destination 'generic/platform=iOS' -derivedDataPath "$RUNNER_TEMP/ios" CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO build
+          app="$RUNNER_TEMP/ios/Build/Products/Release-iphoneos/ComercioZbro.app"
+          plutil -lint "$app/Info.plist"
+          xcrun lipo -verify_arch arm64 "$app/ComercioZbro"
+          mkdir -p Payload
+          ditto "$app" Payload/ComercioZbro.app
+          zip -qry COMERCIO-ZBRO-1.4-sin-firma.ipa Payload
+          unzip -tq COMERCIO-ZBRO-1.4-sin-firma.ipa
+          shasum -a 256 COMERCIO-ZBRO-1.4-sin-firma.ipa
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Comercio-ZBRO-iOS-sin-firma
+          path: COMERCIO-ZBRO-1.4-sin-firma.ipa
+          if-no-files-found: error
+          retention-days: 3

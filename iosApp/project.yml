@@ -1,0 +1,27 @@
+name: ComercioZbro
+options:
+  deploymentTarget:
+    iOS: "16.0"
+targets:
+  ComercioZbro:
+    type: application
+    platform: iOS
+    sources: [Comercio.swift, Assets.xcassets]
+    settings:
+      base:
+        MARKETING_VERSION: '1.4'
+        CURRENT_PROJECT_VERSION: 5
+        PRODUCT_BUNDLE_IDENTIFIER: com.zbro.comercio.mobile
+        TARGETED_DEVICE_FAMILY: "1,2"
+        GENERATE_INFOPLIST_FILE: YES
+        INFOPLIST_KEY_UILaunchScreen_Generation: YES
+        ENABLE_USER_SCRIPT_SANDBOXING: NO
+        FRAMEWORK_SEARCH_PATHS: "$(inherited) $(SRCROOT)/../shared/build/xcode-frameworks/$(CONFIGURATION)/$(SDK_NAME)"
+        OTHER_LDFLAGS: "$(inherited) -framework Shared"
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+    preBuildScripts:
+      - name: Compilar Shared
+        basedOnDependencyAnalysis: false
+        script: |
+          cd "$SRCROOT/.."
+          sh gradlew :shared:embedAndSignAppleFrameworkForXcode

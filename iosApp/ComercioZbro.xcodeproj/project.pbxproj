@@ -1,0 +1,28 @@
+// !$*UTF8*$!
+{
+ archiveVersion = 1;
+ classes = {};
+ objectVersion = 56;
+ objects = {
+  AAAAAAAAAAAAAAAAAAAAAAA1 = { isa = PBXProject; buildConfigurationList = AAAAAAAAAAAAAAAAAAAAAAA2; compatibilityVersion = "Xcode 14.0"; developmentRegion = es; knownRegions = (es, en, Base); mainGroup = AAAAAAAAAAAAAAAAAAAAAAA3; productRefGroup = AAAAAAAAAAAAAAAAAAAAAAA4; projectDirPath = ""; projectRoot = ""; targets = (AAAAAAAAAAAAAAAAAAAAAAA5, ); };
+  AAAAAAAAAAAAAAAAAAAAAAA2 = { isa = XCConfigurationList; buildConfigurations = (AAAAAAAAAAAAAAAAAAAAAAA6, AAAAAAAAAAAAAAAAAAAAAAA7, ); defaultConfigurationIsVisible = 0; defaultConfigurationName = Release; };
+  AAAAAAAAAAAAAAAAAAAAAAA3 = { isa = PBXGroup; children = (AAAAAAAAAAAAAAAAAAAAAAA8, AAAAAAAAAAAAAAAAAAAAAAA9, AAAAAAAAAAAAAAAAAAAAAAA4, ); sourceTree = "<group>"; };
+  AAAAAAAAAAAAAAAAAAAAAAA4 = { isa = PBXGroup; children = (AAAAAAAAAAAAAAAAAAAAAAAA, ); name = Products; sourceTree = "<group>"; };
+  AAAAAAAAAAAAAAAAAAAAAAA5 = { isa = PBXNativeTarget; buildConfigurationList = AAAAAAAAAAAAAAAAAAAAAAAB; buildPhases = (AAAAAAAAAAAAAAAAAAAAAAAC, AAAAAAAAAAAAAAAAAAAAAAAD, AAAAAAAAAAAAAAAAAAAAAAAE, AAAAAAAAAAAAAAAAAAAAAAAF, ); buildRules = (); dependencies = (); name = ComercioZbro; productName = ComercioZbro; productReference = AAAAAAAAAAAAAAAAAAAAAAAA; productType = "com.apple.product-type.application"; };
+  AAAAAAAAAAAAAAAAAAAAAAA6 = { isa = XCBuildConfiguration; name = Debug; buildSettings = { SDKROOT = iphoneos; IPHONEOS_DEPLOYMENT_TARGET = 16.0; SWIFT_VERSION = 5.0; CLANG_ENABLE_MODULES = YES; SWIFT_OPTIMIZATION_LEVEL = "-Onone"; }; };
+  AAAAAAAAAAAAAAAAAAAAAA10 = { isa = XCBuildConfiguration; name = Debug; buildSettings = { ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon; CODE_SIGN_STYLE = Automatic; CURRENT_PROJECT_VERSION = 5; MARKETING_VERSION = 1.4; ENABLE_USER_SCRIPT_SANDBOXING = NO; FRAMEWORK_SEARCH_PATHS = ("$(inherited)", "$(SRCROOT)/../shared/build/xcode-frameworks/$(CONFIGURATION)/$(SDK_NAME)", ); GENERATE_INFOPLIST_FILE = YES; INFOPLIST_KEY_UILaunchScreen_Generation = YES; INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES; OTHER_LDFLAGS = ("$(inherited)", "-framework", Shared, ); PRODUCT_BUNDLE_IDENTIFIER = com.zbro.comercio.mobile; PRODUCT_NAME = "$(TARGET_NAME)"; TARGETED_DEVICE_FAMILY = "1,2"; }; };
+  AAAAAAAAAAAAAAAAAAAAAAA7 = { isa = XCBuildConfiguration; name = Release; buildSettings = { SDKROOT = iphoneos; IPHONEOS_DEPLOYMENT_TARGET = 16.0; SWIFT_VERSION = 5.0; CLANG_ENABLE_MODULES = YES; SWIFT_OPTIMIZATION_LEVEL = "-O"; }; };
+  AAAAAAAAAAAAAAAAAAAAAA11 = { isa = XCBuildConfiguration; name = Release; buildSettings = { ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon; CODE_SIGN_STYLE = Automatic; CURRENT_PROJECT_VERSION = 5; MARKETING_VERSION = 1.4; ENABLE_USER_SCRIPT_SANDBOXING = NO; FRAMEWORK_SEARCH_PATHS = ("$(inherited)", "$(SRCROOT)/../shared/build/xcode-frameworks/$(CONFIGURATION)/$(SDK_NAME)", ); GENERATE_INFOPLIST_FILE = YES; INFOPLIST_KEY_UILaunchScreen_Generation = YES; INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES; OTHER_LDFLAGS = ("$(inherited)", "-framework", Shared, ); PRODUCT_BUNDLE_IDENTIFIER = com.zbro.comercio.mobile; PRODUCT_NAME = "$(TARGET_NAME)"; TARGETED_DEVICE_FAMILY = "1,2"; }; };
+  AAAAAAAAAAAAAAAAAAAAAAA8 = { isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Comercio.swift; sourceTree = "<group>"; };
+  AAAAAAAAAAAAAAAAAAAAAAA9 = { isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+  AAAAAAAAAAAAAAAAAAAAAAAA = { isa = PBXFileReference; explicitFileType = wrapper.application; path = ComercioZbro.app; sourceTree = BUILT_PRODUCTS_DIR; };
+  AAAAAAAAAAAAAAAAAAAAAAAB = { isa = XCConfigurationList; buildConfigurations = (AAAAAAAAAAAAAAAAAAAAAA10, AAAAAAAAAAAAAAAAAAAAAA11, ); defaultConfigurationIsVisible = 0; defaultConfigurationName = Release; };
+  AAAAAAAAAAAAAAAAAAAAAAAC = { isa = PBXShellScriptBuildPhase; alwaysOutOfDate = 1; buildActionMask = 2147483647; files = (); inputPaths = (); outputPaths = (); name = "Compilar Shared"; runOnlyForDeploymentPostprocessing = 0; shellPath = /bin/sh; shellScript = "set -e\ncd \"$SRCROOT/..\"\nexport JAVA_HOME=$( /usr/libexec/java_home -v 17 )\nsh gradlew :shared:embedAndSignAppleFrameworkForXcode\n"; };
+  AAAAAAAAAAAAAAAAAAAAAAAD = { isa = PBXSourcesBuildPhase; buildActionMask = 2147483647; files = (AAAAAAAAAAAAAAAAAAAAAA12, ); runOnlyForDeploymentPostprocessing = 0; };
+  AAAAAAAAAAAAAAAAAAAAAAAE = { isa = PBXFrameworksBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0; };
+  AAAAAAAAAAAAAAAAAAAAAAAF = { isa = PBXResourcesBuildPhase; buildActionMask = 2147483647; files = (AAAAAAAAAAAAAAAAAAAAAA13, ); runOnlyForDeploymentPostprocessing = 0; };
+  AAAAAAAAAAAAAAAAAAAAAA12 = { isa = PBXBuildFile; fileRef = AAAAAAAAAAAAAAAAAAAAAAA8; };
+  AAAAAAAAAAAAAAAAAAAAAA13 = { isa = PBXBuildFile; fileRef = AAAAAAAAAAAAAAAAAAAAAAA9; };
+ };
+ rootObject = AAAAAAAAAAAAAAAAAAAAAAA1;
+}
